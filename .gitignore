@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+artifacts/
+artifacts_25epochs/
+artifacts_evaluation/
+data/
+*.keras
+*.tflite
