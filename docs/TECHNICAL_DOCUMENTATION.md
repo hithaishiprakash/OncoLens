@@ -1,4 +1,3 @@
-```md
 # OncoLens Technical Documentation
 
 ## 1. Project Overview
@@ -38,13 +37,9 @@ The dataset is divided using a stratified 70% / 15% / 15% split:
 
 Stratification maintains a balanced distribution of cancer and non-cancer images across all dataset partitions.
 
-The training set is used to train the ResNet50 model. The validation set is used to monitor learning and tune model settings. The unseen test set is used for final performance evaluation.
-
 ## 4. Image Preprocessing
 
 The preprocessing module evaluates each image using brightness, contrast, sharpness, and noise level.
-
-Based on these properties, a suitable method is selected:
 
 | Method | Purpose |
 |---|---|
@@ -75,11 +70,9 @@ The classifier uses ResNet50 pretrained on ImageNet.
 
 ## 6. Training and Evaluation
 
-The ResNet50 model is trained on the 70% training set.
+The ResNet50 model is trained using the training dataset. The validation set is used to monitor validation loss and validation accuracy during training. Early stopping helps reduce overfitting.
 
-The validation set is used to monitor validation loss and validation accuracy during training. Early stopping is used to reduce overfitting.
-
-The unseen 15% test set is used for final model evaluation.
+The test set is used for final performance evaluation.
 
 Evaluation metrics include:
 
@@ -93,21 +86,17 @@ Evaluation metrics include:
 
 ## 7. Experimental Results
 
-The ResNet50 model achieved strong classification performance during experiments.
-
 | Metric | Result |
 |---|---:|
 | Average Accuracy | 90.23% |
 | Average Weighted F1-score | 90.22% |
 | ROC-AUC | 96.86% |
 
-The results indicate that the trained ResNet50 model can distinguish between cancer and non-cancer oral-lesion images effectively within the available dataset.
+The results indicate strong classification performance on the available oral-lesion dataset.
 
 ## 8. Explainability
 
-Grad-CAM generates a heatmap that highlights image regions which most influenced the ResNet50 prediction.
-
-This visual explanation helps users inspect the areas of the oral-lesion image that contributed to the cancer or non-cancer classification.
+Grad-CAM generates a heatmap that highlights image regions which most influenced the ResNet50 prediction. This helps users inspect the visual areas that contributed to the cancer or non-cancer classification.
 
 ## 9. Uncertainty Estimation
 
@@ -155,4 +144,3 @@ python -m streamlit run app.py
 ## 13. Disclaimer
 
 OncoLens is an academic research prototype and cannot replace examination or diagnosis by qualified medical professionals.
-```
